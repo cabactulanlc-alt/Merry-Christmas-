@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+/* CANVAS */
+canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+/* CENTER CONTENT */
+.content {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* CHRISTMAS LIGHTS */
+.lights {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lights span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    animation: blink 1.5s infinite alternate;
+}
+
+.lights span:nth-child(odd) {
+    background: red;
+    box-shadow: 0 0 15px red;
+}
+
+.lights span:nth-child(even) {
+    background: lime;
+    box-shadow: 0 0 15px lime;
+}
+
+@keyframes blink {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* MAIN TITLE */
+.banner {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 4.5rem;
+    background: repeating-linear-gradient(
+        45deg,
+        red,
+        red 10px,
+        white 10px,
+        white 20px
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px gold;
+}
+
+/* SUBTITLE */
+.subtitle {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.8rem;
+    margin-top: 10px;
+    text-shadow: 0 0 12px cyan;
+}
+
+/* NAME */
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    margin-top: 8px;
+    color: #ffccff;
+    text-shadow:
+        0 0 10px #ff99ff,
+        0 0 25px #b84cff;
+}
+
+/* DECORATIONS */
+.decorations {
+    font-size: 2rem;
+    margin-top: 15px;
+}
+
+/* 🐉 PURPLE DRAGON */
+#dragon {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(circle, #e066ff, #8a2be2, transparent);
+    box-shadow:
+        0 0 20px #b84cff,
+        0 0 40px #6a0dad,
+        0 0 60px #4b0082;
+    transform: translate(-50%, -50%);
+}
+
+/* DRAGON TAIL */
+.dragon-particle {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(circle, #d580ff, transparent);
+    box-shadow: 0 0 20px #b84cff;
+    opacity: 0.8;
+    animation: fadeOut 0.6s linear forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
